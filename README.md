@@ -71,6 +71,21 @@ An ASP.NET Core 8 Razor Pages application demonstrating secure user authenticati
   - CreatedDate
   - IsActive
 
+
+  - ### 8. JWT API (alongside cookie login)
+- `POST /api/auth/login` returns a JWT (30-minute lifetime) for valid, active users.
+- `GET /api/auth/me` and `GET /api/auth/admin-only` are protected with bearer tokens and roles.
+- Deactivated users get 403, wrong credentials 401, locked accounts 423.
+- Swagger UI is enabled in Development with a Bearer authorise button.
+- The signing key is kept in user secrets, never in source control.
+
+## Running Tests
+dotnet test
+Unit tests (xUnit, Moq) cover the login rules and JWT token creation.
+
+## JWT Setup
+dotnet user-secrets set "Jwt:Key" "<a-random-string-of-32-plus-characters>"
+
 ## Project Structure
 
 ```text
@@ -186,3 +201,5 @@ Repository: https://github.com/Andy487/NetCoreIdentity
 ---
 
 **Project Status:** Authentication, authorization, user management, and core account-security features implemented. Further security hardening and testing are ongoing.
+
+

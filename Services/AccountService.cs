@@ -44,5 +44,20 @@ namespace NetCoreIdentity.Services
 
             return LoginResult.InvalidCredentials;
         }
+        public async Task<(LoginResult Result, ApplicationUser? User)> ValidateCredentialsAsync(string email, string password)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user == null)
+                return (LoginResult.InvalidCredentials, null);
+
+            if (!user.IsActive)
+                return (LoginResult.Deactivated, null);
+
+            var result = await _signInManager.CheckPasswordSignInAsync(user, password, lockoutOnFailure: true);
+
+            if (result.Succeeded) return (LoginResult.Success, user);
+            if (result.IsLockedOut) return (LoginResult.LockedOut, null);
+            return (LoginResult.InvalidCredentials, null);
+        }
     }
 }
